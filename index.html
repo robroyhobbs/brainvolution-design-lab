@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainVolution Design Lab - 5 Variations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0F172A;
+            color: white;
+            min-height: 100vh;
+            padding: 60px 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(135deg, #14B8A6 0%, #F43F5E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #94A3B8;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .variations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .variation-card {
+            background: #1E293B;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .variation-card:hover {
+            transform: translateY(-8px);
+            border-color: #14B8A6;
+        }
+
+        .card-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #14B8A6 0%, #0F766E 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .card-content {
+            padding: 28px;
+        }
+
+        .card-number {
+            display: inline-block;
+            background: rgba(20,184,166,0.2);
+            color: #14B8A6;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .feature-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #CBD5E1;
+        }
+
+        .view-btn {
+            display: block;
+            background: #14B8A6;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .view-btn:hover {
+            background: #0D9488;
+        }
+
+        .instructions {
+            max-width: 800px;
+            margin: 60px auto 0;
+            background: #1E293B;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .instructions h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .instructions p {
+            color: #94A3B8;
+            line-height: 1.7;
+        }
+
+        .instructions ul {
+            text-align: left;
+            color: #94A3B8;
+            margin: 20px 0;
+            padding-left: 24px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>BrainVolution <span>Design Lab</span></h1>
+        <p>5 design variations for Brenda McKinney's educator website. Review each and tell me what you like!</p>
+    </div>
+
+    <div class="variations-grid">
+        <div class="variation-card">
+            <div class="card-preview" style="background: linear-gradient(135deg, #0D7377, #14919B);">🚀</div>
+            <div class="card-content">
+                <span class="card-number">VARIATION 1</span>
+                <h3>Bold Hero</h3>
+                <p>High-energy diagonal split design with prominent statistics and strong visual hierarchy. Makes an immediate impact.</p>
+                <div class="card-features">
+                    <span class="feature-tag">Diagonal Layout</span>
+                    <span class="feature-tag">Big Stats</span>
+                    <span class="feature-tag">Bold CTA</span>
+                </div>
+                <a href="variation-1-bold-hero.html" class="view-btn">View Design →</a>
+            </div>
+        </div>
+
+        <div class="variation-card">
+            <div class="card-preview" style="background: linear-gradient(135deg, #14919B, #1A1A2E);">🎬</div>
+            <div class="card-content">
+                <span class="card-number">VARIATION 2</span>
+                <h3>Video-First</h3>
+                <p>Leads with video content to build personal connection. Features floating stat cards and testimonial strip.</p>
+                <div class="card-features">
+                    <span class="feature-tag">Video Hero</span>
+                    <span class="feature-tag">Floating Cards</span>
+                    <span class="feature-tag">Testimonials</span>
+                </div>
+                <a href="variation-2-video-first.html" class="view-btn">View Design →</a>
+            </div>
+        </div>
+
+        <div class="variation-card">
+            <div class="card-preview" style="background: linear-gradient(135deg, #0D9488, #0A5F5F);">🃏</div>
+            <div class="card-content">
+                <span class="card-number">VARIATION 3</span>
+                <h3>Card-Focused</h3>
+                <p>Clean, modern card-based layout with warm cream background. Elegant profile integration and featured courses.</p>
+                <div class="card-features">
+                    <span class="feature-tag">Card Layout</span>
+                    <span class="feature-tag">Serif Headers</span>
+                    <span class="feature-tag">Warm Colors</span>
+                </div>
+                <a href="variation-3-card-focused.html" class="view-btn">View Design →</a>
+            </div>
+        </div>
+
+        <div class="variation-card">
+            <div class="card-preview" style="background: linear-gradient(135deg, #0F172A, #14B8A6);">🎯</div>
+            <div class="card-content">
+                <span class="card-number">VARIATION 4</span>
+                <h3>Teacher Journey</h3>
+                <p>Problem-solution narrative flow. Addresses teacher pain points before presenting courses as the solution.</p>
+                <div class="card-features">
+                    <span class="feature-tag">Story Flow</span>
+                    <span class="feature-tag">Pain Points</span>
+                    <span class="feature-tag">Tab Navigation</span>
+                </div>
+                <a href="variation-4-teacher-journey.html" class="view-btn">View Design →</a>
+            </div>
+        </div>
+
+        <div class="variation-card">
+            <div class="card-preview" style="background: linear-gradient(135deg, #18181B, #F43F5E);">✨</div>
+            <div class="card-content">
+                <span class="card-number">VARIATION 5</span>
+                <h3>Minimal Impact</h3>
+                <p>Ultra-clean, bold typography-driven design. Maximum white space with high-contrast hover effects.</p>
+                <div class="card-features">
+                    <span class="feature-tag">Minimalist</span>
+                    <span class="feature-tag">Bold Type</span>
+                    <span class="feature-tag">High Contrast</span>
+                </div>
+                <a href="variation-5-minimal-impact.html" class="view-btn">View Design →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <h2>How to Review</h2>
+        <p>Click each design to view it in full. Then tell me:</p>
+        <ul>
+            <li>Which variation(s) do you like best overall?</li>
+            <li>What specific elements do you love? (colors, layout, sections, etc.)</li>
+            <li>What would you change or combine from different versions?</li>
+        </ul>
+        <p>I'll synthesize your feedback into a refined final design!</p>
+    </div>
+</body>
+</html>

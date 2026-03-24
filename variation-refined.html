@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainVolution - Brenda McKinney</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #0D9488;
+            --teal-dark: #0F766E;
+            --teal-light: #CCFBF1;
+            --coral: #F43F5E;
+            --coral-soft: #FFF1F2;
+            --warm: #FEF3C7;
+            --black: #09090B;
+            --gray-900: #18181B;
+            --gray-700: #3F3F46;
+            --gray-500: #71717A;
+            --gray-300: #D4D4D8;
+            --gray-100: #F4F4F5;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Crimson Pro', serif;
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Sticky Quick Access Bar */
+        .quick-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-100);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.01em;
+            color: var(--gray-700);
+        }
+
+        .quick-cta {
+            background: var(--coral);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-cta:hover {
+            background: var(--black);
+            transform: scale(1.02);
+        }
+
+        /* HERO - Brenda Leads */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 80px;
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 40%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 560px;
+        }
+
+        .hero-intro {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .hero-photo {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-name {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .hero-name strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 .italic {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .hero h1 .highlight {
+            color: var(--coral);
+        }
+
+        .hero-sub {
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hero-sub strong {
+            color: var(--black);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--black);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            color: var(--gray-700);
+            padding: 18px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-ghost:hover {
+            color: var(--coral);
+        }
+
+        /* Hero Visual Side */
+        .hero-visual {
+            position: relative;
+        }
+
+        .quote-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .quote-card::before {
+            content: '"';
+            font-family: 'Crimson Pro', serif;
+            font-size: 8rem;
+            color: var(--teal-light);
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.5;
+            color: var(--gray-900);
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-attribution {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .floating-stat {
+            position: absolute;
+            background: var(--black);
+            color: white;
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .stat-top {
+            top: -30px;
+            right: 40px;
+        }
+
+        .stat-bottom {
+            bottom: -30px;
+            left: 40px;
+            background: var(--coral);
+        }
+
+        .floating-stat .number {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .floating-stat .label {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+
+        /* The Reality Section */
+        .reality-section {
+            padding: 120px 0;
+            background: var(--black);
+            color: white;
+        }
+
+        .reality-header {
+            max-width: 700px;
+            margin-bottom: 60px;
+        }
+
+        .reality-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .reality-header h2 .soft {
+            color: var(--gray-500);
+            font-weight: 400;
+        }
+
+        .reality-header p {
+            font-size: 1.15rem;
+            color: var(--gray-500);
+            line-height: 1.7;
+        }
+
+        .reality-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .reality-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 36px;
+            transition: all 0.3s;
+        }
+
+        .reality-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: var(--teal);
+            transform: translateY(-4px);
+        }
+
+        .reality-icon {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .reality-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .reality-card p {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* What You'll Learn Section */
+        .courses-section {
+            padding: 120px 0;
+        }
+
+        .courses-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+        }
+
+        .courses-header-left h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .courses-header-left p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+        }
+
+        .view-all-link {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+        }
+
+        .view-all-link:hover {
+            text-decoration: underline;
+        }
+
+        .course-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 36px 40px;
+            background: var(--gray-100);
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            background: var(--white);
+            border-color: var(--black);
+            transform: translateX(8px);
+        }
+
+        .category-card:hover .category-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+        }
+
+        .category-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            transition: transform 0.3s;
+        }
+
+        .category-card:nth-child(1) .category-icon { background: var(--teal-light); }
+        .category-card:nth-child(2) .category-icon { background: var(--coral-soft); }
+        .category-card:nth-child(3) .category-icon { background: var(--warm); }
+        .category-card:nth-child(4) .category-icon { background: #E0E7FF; }
+
+        .category-text h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-text p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+        }
+
+        .category-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .category-count {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--gray-700);
+        }
+
+        .category-arrow {
+            font-size: 1.4rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s;
+        }
+
+        /* Featured Courses */
+        .featured-section {
+            padding: 0 0 120px;
+        }
+
+        .featured-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 24px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .featured-card {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .featured-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 15px 50px rgba(13,148,136,0.1);
+            transform: translateY(-4px);
+        }
+
+        .featured-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--gray-100);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-700);
+            margin-bottom: 16px;
+        }
+
+        .featured-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .featured-card p {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .featured-link {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .featured-link:hover {
+            text-decoration: underline;
+        }
+
+        /* About/Credentials */
+        .about-section {
+            padding: 120px 0;
+            background: var(--gray-100);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+        }
+
+        .credential-float {
+            position: absolute;
+            background: var(--white);
+            padding: 18px 24px;
+            border-radius: 14px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cred-1 {
+            top: -20px;
+            right: -20px;
+        }
+
+        .cred-2 {
+            bottom: 40px;
+            left: -30px;
+        }
+
+        .about-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin-bottom: 24px;
+        }
+
+        .about-content h2 .serif {
+            font-weight: 400;
+        }
+
+        .about-content > p {
+            font-size: 1.15rem;
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .cred-list {
+            margin-top: 36px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .cred-item {
+            background: var(--white);
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .cred-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 140px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--white) 0%, var(--teal-light) 100%);
+        }
+
+        .final-cta h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+
+        .final-cta h2 .italic {
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            color: var(--gray-700);
+            margin-bottom: 40px;
+        }
+
+        .final-cta .btn-primary {
+            font-size: 1.1rem;
+            padding: 22px 48px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 32px 0;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+            .hero-visual { order: -1; }
+            .quote-card { padding: 36px; }
+            .quote-text { font-size: 1.5rem; }
+            .floating-stat { display: none; }
+            .reality-grid { grid-template-columns: 1fr; }
+            .course-categories { grid-template-columns: 1fr; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; gap: 60px; }
+            .cred-list { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.5rem; }
+            .reality-header h2 { font-size: 2rem; }
+            .courses-header-left h2 { font-size: 2rem; }
+            .about-content h2 { font-size: 2rem; }
+            .final-cta h2 { font-size: 2rem; }
+            .hero-actions { flex-direction: column; }
+            .btn-primary { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Quick Access -->
+    <nav class="quick-bar">
+        <div class="logo">BrainVolution</div>
+        <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="quick-cta">
+            View All 19 Courses →
+        </a>
+    </nav>
+
+    <!-- HERO - Brenda Leads the Narrative -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-intro">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop" alt="Brenda McKinney" class="hero-photo">
+                        <div class="hero-name">
+                            <strong>Brenda McKinney</strong>
+                            30+ years in education
+                        </div>
+                    </div>
+                    <h1>I get it. <span class="italic">Teaching is</span> <span class="highlight">hard.</span></h1>
+                    <p class="hero-sub">After three decades in classrooms, I've turned neuroscience into <strong>strategies that actually work</strong>. No jargon. No fluff. Just practical techniques you can use Monday morning.</p>
+                    <div class="hero-actions">
+                        <a href="#courses" class="btn-primary">Explore 19 Courses →</a>
+                        <a href="#about" class="btn-ghost">More about me ↓</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="quote-card">
+                        <p class="quote-text">Brenda makes things fun, and teaches practical techniques you can implement immediately in your classroom.</p>
+                        <p class="quote-attribution">— Heritage Institute Review</p>
+                    </div>
+                    <div class="floating-stat stat-top">
+                        <div class="number">19</div>
+                        <div class="label">Graduate courses</div>
+                    </div>
+                    <div class="floating-stat stat-bottom">
+                        <div class="number">1000s</div>
+                        <div class="label">Teachers trained</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Reality -->
+    <section class="reality-section">
+        <div class="container">
+            <div class="reality-header">
+                <h2>The stuff they don't teach you <span class="soft">in teacher prep.</span></h2>
+                <p>These are the challenges I hear from educators every single day. If any of these sound familiar, you're in the right place.</p>
+            </div>
+            <div class="reality-grid">
+                <div class="reality-card">
+                    <span class="reality-icon">⚡</span>
+                    <h3>"I'm running on empty."</h3>
+                    <p>Burnout is real. You give everything to your students, but who's taking care of you?</p>
+                </div>
+                <div class="reality-card">
+                    <span class="reality-icon">🎯</span>
+                    <h3>"Some kids just aren't getting it."</h3>
+                    <p>You've tried everything. Understanding how the brain learns changes the game.</p>
+                </div>
+                <div class="reality-card">
+                    <span class="reality-icon">🔧</span>
+                    <h3>"I need tools, not theory."</h3>
+                    <p>Forget academic jargon. Give me something I can actually use in my classroom.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You'll Learn -->
+    <section class="courses-section" id="courses">
+        <div class="container">
+            <div class="courses-header">
+                <div class="courses-header-left">
+                    <h2>What do you want to learn?</h2>
+                    <p>19 courses, 4 focus areas. All designed for real classrooms.</p>
+                </div>
+                <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="view-all-link">See full course catalog →</a>
+            </div>
+            <div class="course-categories">
+                <a href="#" class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon">💡</div>
+                        <div class="category-text">
+                            <h3>How Learning Works</h3>
+                            <p>Memory, cognition, and the science behind student success</p>
+                        </div>
+                    </div>
+                    <div class="category-right">
+                        <span class="category-count">5 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon">🔥</div>
+                        <div class="category-text">
+                            <h3>Mindset & Resilience</h3>
+                            <p>Growth mindset, overcoming adversity, authentic teaching</p>
+                        </div>
+                    </div>
+                    <div class="category-right">
+                        <span class="category-count">5 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon">🌱</div>
+                        <div class="category-text">
+                            <h3>Wellness & Mental Health</h3>
+                            <p>Stress reduction, nutrition, mindfulness for you and students</p>
+                        </div>
+                    </div>
+                    <div class="category-right">
+                        <span class="category-count">6 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-left">
+                        <div class="category-icon">✨</div>
+                        <div class="category-text">
+                            <h3>Reaching Every Student</h3>
+                            <p>At-risk intervention, differentiation, curiosity-based learning</p>
+                        </div>
+                    </div>
+                    <div class="category-right">
+                        <span class="category-count">3 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses -->
+    <section class="featured-section">
+        <div class="container">
+            <p class="featured-label">Popular Right Now</p>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <span class="featured-tag">Mindset</span>
+                    <h3>Mindset: The New Psychology of Success</h3>
+                    <p>Apply Carol Dweck's research to build a growth mindset culture that transforms student achievement.</p>
+                    <a href="#" class="featured-link">Learn more →</a>
+                </div>
+                <div class="featured-card">
+                    <span class="featured-tag">Wellness</span>
+                    <h3>Bringing Peace in Moments of Stress</h3>
+                    <p>Practical mindfulness and anxiety reduction techniques for overwhelmed teachers and anxious students.</p>
+                    <a href="#" class="featured-link">Learn more →</a>
+                </div>
+                <div class="featured-card">
+                    <span class="featured-tag">Engagement</span>
+                    <h3>Keep Students from Falling Through the Cracks</h3>
+                    <p>Neuroscience-based intervention strategies for reaching the students who need you most.</p>
+                    <a href="#" class="featured-link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=600&fit=crop" alt="Brenda McKinney" class="about-image">
+                    <div class="credential-float cred-1">🎓 M.A. Education, WSU</div>
+                    <div class="credential-float cred-2">📜 Jensen Certified</div>
+                </div>
+                <div class="about-content">
+                    <h2>30 years. <span class="serif">Every grade level.</span> One mission.</h2>
+                    <p>I've been a kindergarten teacher, a university instructor, and everything in between. I've worked with struggling readers and gifted students. I've taught in well-funded schools and Title I buildings.</p>
+                    <p>Through it all, one thing became clear: <strong>when you understand how the brain learns, everything changes.</strong> That's what these courses are about—translating neuroscience into strategies that work in the real world of bells, interruptions, and 30 different learners.</p>
+                    <div class="cred-list">
+                        <div class="cred-item">
+                            <span class="cred-icon">🎓</span>
+                            <span>M.A. Education, Washington State</span>
+                        </div>
+                        <div class="cred-item">
+                            <span class="cred-icon">📜</span>
+                            <span>Brain-Based Learning Certified</span>
+                        </div>
+                        <div class="cred-item">
+                            <span class="cred-icon">📚</span>
+                            <span>Reading Specialist</span>
+                        </div>
+                        <div class="cred-item">
+                            <span class="cred-icon">✨</span>
+                            <span>K-12 & University Experience</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to teach <span class="italic">smarter?</span></h2>
+            <p>Browse all 19 courses and earn graduate credit through The Heritage Institute.</p>
+            <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="btn-primary">Explore All Courses →</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>BrainVolution by Brenda McKinney — All courses offered through The Heritage Institute</p>
+        </div>
+    </footer>
+</body>
+</html>

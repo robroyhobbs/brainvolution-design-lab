@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainVolution - Variation 3: Card-Focused</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal-dark: #0A5F5F;
+            --teal: #0D9488;
+            --teal-light: #5EEAD4;
+            --coral: #F97066;
+            --coral-dark: #DC2626;
+            --peach: #FED7AA;
+            --navy: #0F172A;
+            --slate: #475569;
+            --cream: #FFFBF5;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--navy);
+            background: var(--cream);
+            line-height: 1.6;
+        }
+
+        /* VARIATION 3: Clean Cards with Personality */
+
+        .page-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: var(--navy);
+        }
+
+        .header-cta {
+            background: var(--coral);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .header-cta:hover {
+            background: var(--coral-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .hero-main-card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-main-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--peach) 0%, transparent 70%);
+            opacity: 0.6;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--teal-light);
+            color: var(--teal-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero-title .accent {
+            color: var(--coral);
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--slate);
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--navy);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-cta span {
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover span {
+            transform: translateX(4px);
+        }
+
+        /* Right Column Cards */
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .profile-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            object-fit: cover;
+        }
+
+        .profile-info h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+
+        .profile-info p {
+            color: var(--slate);
+            font-size: 0.95rem;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            border-radius: 24px;
+            padding: 32px;
+            color: white;
+            flex: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            margin-bottom: 80px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.4rem;
+        }
+
+        .section-header p {
+            color: var(--slate);
+            font-size: 1.05rem;
+        }
+
+        .view-all {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+        }
+
+        .category-card::after {
+            content: '→';
+            position: absolute;
+            bottom: 32px;
+            right: 32px;
+            width: 40px;
+            height: 40px;
+            background: var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--navy);
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .category-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .category-card h3 {
+            font-weight: 700;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: var(--slate);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .category-count {
+            display: inline-block;
+            background: var(--cream);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--teal-dark);
+        }
+
+        /* Featured Courses */
+        .featured-section {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 60px;
+            margin-bottom: 80px;
+        }
+
+        .featured-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .featured-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .course-card {
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            border-color: var(--teal);
+            box-shadow: 0 10px 30px rgba(13,148,136,0.1);
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .course-card:nth-child(1) .course-category {
+            background: rgba(13,148,136,0.1);
+            color: var(--teal-dark);
+        }
+
+        .course-card:nth-child(2) .course-category {
+            background: rgba(249,112,102,0.1);
+            color: var(--coral-dark);
+        }
+
+        .course-card:nth-child(3) .course-category {
+            background: rgba(234,179,8,0.1);
+            color: #92400E;
+        }
+
+        .course-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .course-card p {
+            color: var(--slate);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .course-link {
+            color: var(--teal);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* Footer CTA */
+        .footer-cta {
+            background: linear-gradient(135deg, var(--navy) 0%, #1E293B 100%);
+            border-radius: 32px;
+            padding: 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .footer-cta h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .footer-cta p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            margin-bottom: 36px;
+        }
+
+        .footer-cta .hero-cta {
+            background: var(--coral);
+        }
+
+        .footer-cta .hero-cta:hover {
+            background: var(--coral-dark);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .featured-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .page-wrapper { padding: 20px; }
+            .hero-title { font-size: 2.5rem; }
+            .categories-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <span class="logo-text">BrainVolution</span>
+            </div>
+            <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="header-cta">Browse Courses</a>
+        </header>
+
+        <section class="hero-grid">
+            <div class="hero-main-card">
+                <span class="hero-eyebrow">✨ Brain-Based Learning for Educators</span>
+                <h1 class="hero-title">Teach smarter with <span class="accent">neuroscience</span></h1>
+                <p class="hero-description">Practical strategies backed by 30+ years of research and classroom experience. Transform your teaching with courses designed for real results.</p>
+                <a href="#categories" class="hero-cta">Explore 19 Courses <span>→</span></a>
+            </div>
+            <div class="hero-side">
+                <div class="profile-card">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&h=200&fit=crop" alt="Brenda McKinney" class="profile-photo">
+                    <div class="profile-info">
+                        <h3>Brenda McKinney</h3>
+                        <p>M.A. Education, WSU<br>Brain-Based Learning Certified</p>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Years Teaching</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">19</div>
+                            <div class="stat-label">Courses</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">K-12</div>
+                            <div class="stat-label">All Levels</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1000s</div>
+                            <div class="stat-label">Teachers Trained</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section" id="categories">
+            <div class="section-header">
+                <div>
+                    <h2>Course Categories</h2>
+                    <p>Find the perfect course for your classroom needs</p>
+                </div>
+                <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="view-all">View All →</a>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <span class="category-emoji">🧠</span>
+                    <h3>Brain Science</h3>
+                    <p>Memory, cognition, and how students actually learn</p>
+                    <span class="category-count">5 Courses</span>
+                </div>
+                <div class="category-card">
+                    <span class="category-emoji">💪</span>
+                    <h3>Mindset & Resilience</h3>
+                    <p>Growth mindset, overcoming adversity, authentic self</p>
+                    <span class="category-count">5 Courses</span>
+                </div>
+                <div class="category-card">
+                    <span class="category-emoji">🌿</span>
+                    <h3>Wellness & Mental Health</h3>
+                    <p>Stress reduction, nutrition, mindfulness practices</p>
+                    <span class="category-count">6 Courses</span>
+                </div>
+                <div class="category-card">
+                    <span class="category-emoji">🎯</span>
+                    <h3>Student Engagement</h3>
+                    <p>Reaching at-risk students, differentiation, curiosity</p>
+                    <span class="category-count">3 Courses</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section">
+            <div class="featured-header">
+                <h2>Popular Courses</h2>
+            </div>
+            <div class="featured-grid">
+                <div class="course-card">
+                    <span class="course-category">Mindset</span>
+                    <h3>Mindset: The New Psychology of Success</h3>
+                    <p>Apply Carol Dweck's groundbreaking research to cultivate growth mindset culture in your classroom.</p>
+                    <a href="#" class="course-link">Learn more →</a>
+                </div>
+                <div class="course-card">
+                    <span class="course-category">Wellness</span>
+                    <h3>Bringing Peace in Moments of Stress</h3>
+                    <p>Teach mindfulness and anxiety reduction techniques that help both you and your students thrive.</p>
+                    <a href="#" class="course-link">Learn more →</a>
+                </div>
+                <div class="course-card">
+                    <span class="course-category">Brain Science</span>
+                    <h3>Scores Rise When Kids Remember</h3>
+                    <p>Discover working memory enhancement techniques that boost retention and academic performance.</p>
+                    <a href="#" class="course-link">Learn more →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="footer-cta">
+            <h2>Ready to bring brain science to your classroom?</h2>
+            <p>All courses offer graduate credit through The Heritage Institute</p>
+            <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="hero-cta">Browse All 19 Courses <span>→</span></a>
+        </section>
+    </div>
+</body>
+</html>

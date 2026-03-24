@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainVolution - Variation 5: Minimal Impact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal: #0D9488;
+            --teal-dark: #0F766E;
+            --coral: #F43F5E;
+            --coral-light: #FFF1F2;
+            --black: #09090B;
+            --gray-900: #18181B;
+            --gray-600: #52525B;
+            --gray-400: #A1A1AA;
+            --gray-200: #E4E4E7;
+            --gray-100: #F4F4F5;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            color: var(--black);
+            background: var(--white);
+            line-height: 1.6;
+        }
+
+        /* VARIATION 5: Minimal, High-Impact with Bold Typography */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--teal);
+        }
+
+        .header-cta {
+            background: var(--black);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--teal-dark);
+        }
+
+        /* Hero - Ultra Minimal */
+        .hero {
+            padding: 120px 0 100px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--teal);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(135deg, var(--coral) 0%, var(--teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--coral);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .hero-cta:hover {
+            background: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 48px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+        }
+
+        .stat {
+            border-right: 1px solid var(--gray-200);
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .stat-number.teal { color: var(--teal); }
+        .stat-number.coral { color: var(--coral); }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 60px;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .category-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-row:hover {
+            background: var(--black);
+            color: white;
+        }
+
+        .category-row:hover .category-count {
+            background: var(--teal);
+            color: white;
+        }
+
+        .category-row:hover .category-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .category-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .category-text h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .category-text p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .category-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .category-count {
+            background: var(--gray-200);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .category-arrow {
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.2s;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--black);
+            color: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 24px;
+            filter: grayscale(20%);
+        }
+
+        .about-content .section-label {
+            color: var(--gray-400);
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .about-content h2 span {
+            color: var(--teal);
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            color: var(--gray-400);
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .credential {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 32px 0;
+            border-top: 1px solid var(--gray-200);
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .category-list { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+            .stat { border-right: none; }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+            .cta-section h2 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .stat-number { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">Brain<span>Volution</span></div>
+            <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="header-cta">View Courses</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="hero-eyebrow">For Educators Who Want More</span>
+            <h1>Teach with the <em>brain</em> in mind.</h1>
+            <p class="hero-sub">19 graduate-level courses that translate neuroscience into classroom strategies you can use tomorrow.</p>
+            <a href="#categories" class="hero-cta">Explore Courses</a>
+        </div>
+    </section>
+
+    <section class="stats-strip">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number teal">30+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number coral">19</div>
+                    <div class="stat-label">Graduate Courses</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number teal">K-12</div>
+                    <div class="stat-label">All Levels</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number coral">1000s</div>
+                    <div class="stat-label">Teachers Trained</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <span class="section-label">Course Categories</span>
+            <h2 class="section-title">What do you want to learn?</h2>
+            <div class="category-list">
+                <a href="#" class="category-row">
+                    <div class="category-info">
+                        <span class="category-icon">🧠</span>
+                        <div class="category-text">
+                            <h3>Brain Science</h3>
+                            <p>Memory, cognition, and learning</p>
+                        </div>
+                    </div>
+                    <div class="category-meta">
+                        <span class="category-count">5 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-row">
+                    <div class="category-info">
+                        <span class="category-icon">💪</span>
+                        <div class="category-text">
+                            <h3>Mindset & Resilience</h3>
+                            <p>Growth mindset, adversity, authenticity</p>
+                        </div>
+                    </div>
+                    <div class="category-meta">
+                        <span class="category-count">5 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-row">
+                    <div class="category-info">
+                        <span class="category-icon">🌿</span>
+                        <div class="category-text">
+                            <h3>Wellness & Mental Health</h3>
+                            <p>Stress, nutrition, mindfulness</p>
+                        </div>
+                    </div>
+                    <div class="category-meta">
+                        <span class="category-count">6 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+                <a href="#" class="category-row">
+                    <div class="category-info">
+                        <span class="category-icon">🎯</span>
+                        <div class="category-text">
+                            <h3>Student Engagement</h3>
+                            <p>At-risk students, differentiation</p>
+                        </div>
+                    </div>
+                    <div class="category-meta">
+                        <span class="category-count">3 courses</span>
+                        <span class="category-arrow">→</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=600&fit=crop" alt="Brenda McKinney">
+                </div>
+                <div class="about-content">
+                    <span class="section-label">Your Instructor</span>
+                    <h2>I make neuroscience <span>practical</span>.</h2>
+                    <p>After 30+ years in classrooms from kindergarten to university, I know what teachers need: strategies that work, not theory that sounds nice.</p>
+                    <p>Every course is designed for immediate application. No fluff. Just techniques you can use Monday morning.</p>
+                    <div class="credentials">
+                        <span class="credential">🎓 M.A. Education, WSU</span>
+                        <span class="credential">🧠 Brain-Based Certified</span>
+                        <span class="credential">📚 Reading Specialist</span>
+                        <span class="credential">✨ K-12 & University</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to transform your teaching?</h2>
+            <p>Browse all 19 courses and start making neuroscience work for you.</p>
+            <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="hero-cta">Browse All Courses →</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>BrainVolution by Brenda McKinney — Courses offered through The Heritage Institute</p>
+        </div>
+    </footer>
+</body>
+</html>

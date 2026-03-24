@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainVolution - Variation 2: Video-First</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Lato:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --teal-dark: #0D7377;
+            --teal: #14919B;
+            --teal-light: #7ED7C1;
+            --coral: #FF6B6B;
+            --coral-light: #FFE5E5;
+            --gold: #F4D160;
+            --navy: #1A1A2E;
+            --cream: #FAFAFA;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--navy);
+            background: var(--white);
+            line-height: 1.7;
+        }
+
+        /* VARIATION 2: Video-First with Floating Cards */
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--teal-dark);
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        .nav-cta {
+            background: var(--coral);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-dark);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 60px 80px;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: var(--navy);
+        }
+
+        .hero-left h1 .highlight {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--teal);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--navy);
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: 2px solid #E0E0E0;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--coral);
+            color: var(--coral);
+        }
+
+        /* Video Section */
+        .video-container {
+            position: relative;
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--teal-dark) 0%, var(--navy) 100%);
+        }
+
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .play-button {
+            width: 100px;
+            height: 100px;
+            background: var(--coral);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255,107,107,0.4);
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(255,107,107,0.5);
+        }
+
+        .video-label {
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Floating Stats Cards */
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 20px 28px;
+            border-radius: 16px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-1 {
+            top: -30px;
+            left: -40px;
+        }
+
+        .card-2 {
+            bottom: -30px;
+            right: -40px;
+        }
+
+        .floating-card .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .card-1 .icon { background: rgba(20,145,155,0.15); }
+        .card-2 .icon { background: rgba(255,107,107,0.15); }
+
+        .floating-card .text h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--navy);
+        }
+
+        .floating-card .text p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Course Categories */
+        .courses-section {
+            padding: 100px 60px;
+            background: var(--white);
+        }
+
+        .courses-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 1.15rem;
+            color: #666;
+        }
+
+        .categories-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .category-tile {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid #eee;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-tile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--teal);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .category-tile:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-tile:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .tile-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: var(--cream);
+        }
+
+        .category-tile:nth-child(1) .tile-icon { background: rgba(20,145,155,0.12); }
+        .category-tile:nth-child(2) .tile-icon { background: rgba(255,107,107,0.12); }
+        .category-tile:nth-child(3) .tile-icon { background: rgba(76,175,80,0.12); }
+        .category-tile:nth-child(4) .tile-icon { background: rgba(255,152,0,0.12); }
+
+        .category-tile h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--navy);
+        }
+
+        .category-tile p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .tile-count {
+            font-weight: 700;
+            color: var(--teal-dark);
+            font-size: 0.85rem;
+        }
+
+        /* Testimonial Strip */
+        .testimonial-strip {
+            background: var(--navy);
+            padding: 60px;
+        }
+
+        .testimonial-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-content blockquote {
+            font-size: 1.6rem;
+            color: var(--white);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .testimonial-content cite {
+            color: var(--teal-light);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 60px;
+            background: var(--cream);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--coral);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 16px;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+        }
+
+        .about-text h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 16px;
+        }
+
+        .credentials-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .credentials-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-weight: 500;
+        }
+
+        .credentials-list li span {
+            font-size: 1.3rem;
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .cta-footer h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .cta-footer p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 32px;
+        }
+
+        .cta-footer .btn-primary {
+            background: var(--white);
+            color: var(--teal-dark);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .about-container { grid-template-columns: 1fr; }
+            .categories-row { grid-template-columns: repeat(2, 1fr); }
+            .floating-card { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .categories-row { grid-template-columns: 1fr; }
+            .hero-left h1 { font-size: 2.2rem; }
+            .nav { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">Brain<span>Volution</span></div>
+        <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="nav-cta">View Courses</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-left">
+                <h1>Make Neuroscience <span class="highlight">Work in Your Classroom</span></h1>
+                <p>Practical, research-backed strategies that help every student succeed. Learn from 30+ years of classroom experience.</p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn-primary">📚 Browse 19 Courses</a>
+                    <a href="#watch" class="btn-secondary">▶️ Watch Introduction</a>
+                </div>
+            </div>
+            <div class="video-container" id="watch">
+                <div class="video-wrapper">
+                    <div class="video-placeholder">
+                        <div class="play-button">▶</div>
+                        <p class="video-label">Meet Brenda McKinney</p>
+                    </div>
+                </div>
+                <div class="floating-card card-1">
+                    <div class="icon">🧠</div>
+                    <div class="text">
+                        <h4>19 Courses</h4>
+                        <p>Graduate credit available</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="icon">🎓</div>
+                    <div class="text">
+                        <h4>30+ Years</h4>
+                        <p>Teaching experience</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="courses-section" id="courses">
+        <div class="courses-container">
+            <div class="section-title">
+                <h2>Explore Course Categories</h2>
+                <p>Every course is designed for immediate classroom application</p>
+            </div>
+            <div class="categories-row">
+                <div class="category-tile">
+                    <div class="tile-icon">🧠</div>
+                    <h3>Brain Science</h3>
+                    <p>Memory, cognition, and how learning really works</p>
+                    <span class="tile-count">5 Courses →</span>
+                </div>
+                <div class="category-tile">
+                    <div class="tile-icon">💪</div>
+                    <h3>Mindset & Resilience</h3>
+                    <p>Growth mindset and overcoming adversity</p>
+                    <span class="tile-count">5 Courses →</span>
+                </div>
+                <div class="category-tile">
+                    <div class="tile-icon">🌿</div>
+                    <h3>Wellness & Mental Health</h3>
+                    <p>Stress, nutrition, and mindfulness</p>
+                    <span class="tile-count">6 Courses →</span>
+                </div>
+                <div class="category-tile">
+                    <div class="tile-icon">🎯</div>
+                    <h3>Student Engagement</h3>
+                    <p>Reaching every learner effectively</p>
+                    <span class="tile-count">3 Courses →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-strip">
+        <div class="testimonial-content">
+            <blockquote>"Brenda makes neuroscience fun and teaches practical techniques you can use in your classroom tomorrow."</blockquote>
+            <cite>— Heritage Institute Educator Review</cite>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=600&fit=crop" alt="Brenda McKinney">
+                <div class="about-badge">30+ Years of Impact</div>
+            </div>
+            <div class="about-text">
+                <h2>Hi, I'm Brenda McKinney</h2>
+                <p>For over three decades, I've been on a mission to bring the science of learning into every classroom. As a mentor teacher, reading specialist, and university instructor, I've seen firsthand what works.</p>
+                <p>My courses translate complex neuroscience into practical strategies you can use Monday morning. No jargon, no fluff—just techniques that help students thrive.</p>
+                <ul class="credentials-list">
+                    <li><span>🎓</span> M.A. Education, Washington State University</li>
+                    <li><span>🧠</span> Nationally Certified in Brain-Based Learning</li>
+                    <li><span>📚</span> 30+ Years K-12 & University Experience</li>
+                    <li><span>✨</span> Specializing in At-Risk Student Success</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-footer">
+        <h2>Ready to Transform Your Teaching?</h2>
+        <p>Browse all 19 courses and find the perfect fit for your classroom</p>
+        <a href="https://www.hol.edu/instructors/138/Brenda-McKinney" class="btn-primary">Explore All Courses</a>
+    </section>
+</body>
+</html>
